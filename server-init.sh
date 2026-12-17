@@ -229,7 +229,18 @@ pkg_install() {
   if [[ "${OS_FAMILY}" == "debian" ]]; then
     run env DEBIAN_FRONTEND=noninteractive apt-get install -y -q "$@"
   else
-    run dnf install -y -q "$@"
+    # 最小構成の RHEL 系は curl-minimal が入っていて curl と競合する。
+    # curl-minimal でも curl コマンドは使えるので、その場合は curl を外す
+    local pkgs=() p
+    for p in "$@"; do
+      if [[ "${p}" == "curl" ]] && rpm -q curl-minimal >/dev/null 2>&1; then
+        info "curl-minimal が入っているため curl の導入は省略します"
+        continue
+      fi
+      pkgs+=("${p}")
+    done
+    [[ ${#pkgs[@]} -eq 0 ]] && return 0
+    run dnf install -y -q "${pkgs[@]}"
   fi
 }
 
