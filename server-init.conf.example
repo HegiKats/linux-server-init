@@ -1,0 +1,36 @@
+# server-init.sh の設定ファイル例
+# 使い方: cp server-init.conf.example server-init.conf && chmod 600 server-init.conf
+#         sudo chown root:root server-init.conf して編集してください
+
+# 管理用ユーザー (root の代わりにログインするユーザー)
+ADMIN_USER="admin"
+
+# authorized_keys に登録する公開鍵。複数ある場合は改行で区切る
+ADMIN_PUBKEYS="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExampleExampleExampleExampleExampleExample admin@example"
+# 公開鍵をファイルから読みたい場合 (ADMIN_PUBKEYS と併用可)
+ADMIN_PUBKEY_FILE=""
+
+# yes にすると sudo でパスワードを聞かない (運用方針に合わせて選択)
+ADMIN_SUDO_NOPASSWD="no"
+
+# SSH
+SSH_PORT="22"
+SSH_PERMIT_ROOT_LOGIN="no"
+SSH_PASSWORD_AUTH="no"      # 公開鍵が未登録の場合は安全のため自動で yes のままにします
+
+# 時刻・ホスト名
+TIMEZONE="Asia/Tokyo"
+HOSTNAME_FQDN=""            # 例: web01.example.com (空なら変更しない)
+
+# パッケージ
+BASE_PACKAGES="curl wget vim git htop tar unzip rsync chrony"
+EXTRA_PACKAGES=""           # 例: "nginx"
+
+# ファイアウォールで許可する通信 (SSH ポートは自動で許可)
+FIREWALL_ALLOW="80/tcp 443/tcp"
+
+# セキュリティ更新の自動適用
+ENABLE_AUTO_UPDATES="yes"
+
+# スワップファイル (MB)。0 なら作らない
+SWAP_SIZE_MB="0"
