@@ -390,6 +390,11 @@ admin_has_keys() {
 step_ssh() {
   info "== ssh: sshd の堅牢化 (ポート ${SSH_PORT})"
   command -v sshd >/dev/null || pkg_install openssh-server
+  # RHEL 系はホスト鍵を sshd の初回起動時に作るため、まだ無ければここで作る
+  # (sshd -t はホスト鍵が無いと失敗する。既存の鍵には触れない)
+  if command -v ssh-keygen >/dev/null && ! compgen -G '/etc/ssh/ssh_host_*_key' >/dev/null; then
+    run ssh-keygen -A
+  fi
   local password_auth="${SSH_PASSWORD_AUTH}"
 
   # 締め出し防止: 公開鍵が無いのにパスワード認証を止めない
