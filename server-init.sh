@@ -8,7 +8,7 @@
 # 何度実行しても同じ結果になる (冪等) ように作っています。
 # --dry-run を付けると、実行するコマンドを表示するだけで何も変更しません。
 #
-# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 HegiKats. All rights reserved.
 
 set -Eeuo pipefail
 

@@ -118,4 +118,6 @@ bash tests/run-in-docker.sh ubuntu:24.04    # OS を指定
 
 ## ライセンス
 
-MIT License
+Copyright (c) 2026 HegiKats. All rights reserved.
+
+作品例として閲覧のみを目的に公開しています。許可なく使用・複製・改変・再配布することはできません。詳しくは [LICENSE](LICENSE) を参照してください。
