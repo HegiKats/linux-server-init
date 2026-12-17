@@ -25,6 +25,7 @@ HOSTNAME_FQDN=""            # 例: web01.example.com (空なら変更しない)
 # パッケージ
 BASE_PACKAGES="curl wget vim git htop tar unzip rsync chrony"
 EXTRA_PACKAGES=""           # 例: "nginx"
+ENABLE_EPEL="yes"           # RHEL 系で EPEL を有効にする (htop などは EPEL にある)
 
 # ファイアウォールで許可する通信 (SSH ポートは自動で許可)
 FIREWALL_ALLOW="80/tcp 443/tcp"

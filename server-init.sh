@@ -30,6 +30,7 @@ TIMEZONE="Asia/Tokyo"
 HOSTNAME_FQDN=""             # 空なら変更しない
 BASE_PACKAGES="curl wget vim git htop tar unzip rsync chrony"
 EXTRA_PACKAGES=""
+ENABLE_EPEL="yes"           # RHEL 系で EPEL を有効にする (htop などは EPEL にある)
 FIREWALL_ALLOW="80/tcp 443/tcp"   # SSH ポートは自動で許可します
 ENABLE_AUTO_UPDATES="yes"
 SWAP_SIZE_MB="0"             # 0 ならスワップを作らない
@@ -182,7 +183,7 @@ validate_config() {
   # zoneinfo の存在は tzdata 導入後に timezone ステップで確認する
   [[ "${TIMEZONE}" =~ ^[A-Za-z0-9_+-]+(/[A-Za-z0-9_+-]+)*$ ]] || die "TIMEZONE の形式が不正です: ${TIMEZONE}"
   local v
-  for v in SSH_PERMIT_ROOT_LOGIN SSH_PASSWORD_AUTH ENABLE_AUTO_UPDATES ADMIN_SUDO_NOPASSWD; do
+  for v in SSH_PERMIT_ROOT_LOGIN SSH_PASSWORD_AUTH ENABLE_AUTO_UPDATES ADMIN_SUDO_NOPASSWD ENABLE_EPEL; do
     [[ "${!v}" == "yes" || "${!v}" == "no" ]] || die "${v} は yes か no で指定してください: ${!v}"
   done
   if [[ -n "${ADMIN_PUBKEY_FILE}" ]]; then
@@ -244,6 +245,14 @@ step_packages() {
     pkg_install ${BASE_PACKAGES} ${EXTRA_PACKAGES} sudo ca-certificates tzdata
   else
     run dnf upgrade -y -q --refresh
+    # htop などは RHEL 系の標準リポジトリになく EPEL にある
+    if [[ "${ENABLE_EPEL}" == "yes" ]] && ! rpm -q epel-release >/dev/null 2>&1; then
+      if dnf -q list --available epel-release >/dev/null 2>&1; then
+        run dnf install -y -q epel-release
+      else
+        warn "epel-release が見つかりません。EPEL のパッケージは別途用意してください"
+      fi
+    fi
     pkg_install ${BASE_PACKAGES} ${EXTRA_PACKAGES} sudo ca-certificates tzdata
   fi
 }

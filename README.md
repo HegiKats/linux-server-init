@@ -70,6 +70,7 @@ sudo ./server-init.sh -c server-init.conf --skip firewall,swap
 | `TIMEZONE` | `Asia/Tokyo` | タイムゾーン |
 | `HOSTNAME_FQDN` | 空 | 空ならホスト名は変更しない |
 | `EXTRA_PACKAGES` | 空 | 追加で入れるパッケージ |
+| `ENABLE_EPEL` | `yes` | RHEL 系で EPEL を有効にする (`htop` などは EPEL にある) |
 | `FIREWALL_ALLOW` | `80/tcp 443/tcp` | 許可するポート (SSH ポートは自動で許可) |
 | `ENABLE_AUTO_UPDATES` | `yes` | セキュリティ更新の自動適用 |
 | `SWAP_SIZE_MB` | `0` | スワップファイルのサイズ。0 なら作らない |
